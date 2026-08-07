@@ -105,21 +105,27 @@ const sacredPlaces = [
     place: "Madinah al-Munawwarah",
     title: "The city of the Beloved ﷺ",
     text: "Our centre is rooted in love, honour and reverence for the Final Messenger of Allah, Sayyiduna Muhammad Mustafa ﷺ.",
-    image: "https://noori.org/images/elements/slider/1742457547-11539.jpg",
+    dome: "The Green Dome",
+    image: "https://noori.org/images/elements/slider/1742457552-99065.jpg",
+    position: "18% center",
   },
   {
     index: "02",
     place: "Baghdad Sharif",
     title: "The path of Ghaus-e-Azam",
     text: "We cherish the spiritual inheritance of Shaykh Abd al-Qadir al-Jilani رحمه الله and the noble Qadiri tradition.",
-    image: "https://noori.org/images/elements/slider/1742457550-68847.jpg",
+    dome: "The Blue Dome",
+    image: "https://noori.org/images/elements/slider/1742457547-11539.jpg",
+    position: "50% center",
   },
   {
     index: "03",
     place: "Bareilly Sharif",
     title: "The legacy of Ala Hazrat",
     text: "We preserve and share the scholarship of Imam Ahmad Raza Khan رحمه الله and the Maslak-e-Ala Hazrat.",
-    image: "https://noori.org/images/elements/slider/1742457552-99065.jpg",
+    dome: "The Black & White Striped Dome",
+    image: "https://noori.org/images/elements/slider/1742457547-11539.jpg",
+    position: "0% center",
   },
 ];
 
@@ -231,9 +237,9 @@ export default function Home() {
         <div className="hero-footer">
           <span>Madinah al-Munawwarah</span>
           <i />
-          <span>Baghdad Sharif</span>
-          <i />
           <span>Bareilly Sharif</span>
+          <i />
+          <span>Baghdad Sharif</span>
         </div>
       </section>
 
@@ -279,8 +285,14 @@ export default function Home() {
         <div className="heritage-grid">
           {sacredPlaces.map((item) => (
             <article className="heritage-card" key={item.place}>
-              <div className="heritage-image" style={{ backgroundImage: `url(${item.image})` }}>
+              <div
+                className="heritage-image"
+                role="img"
+                aria-label={`${item.dome}, representing ${item.place}`}
+                style={{ backgroundImage: `url(${item.image})`, backgroundPosition: item.position }}
+              >
                 <span>{item.index}</span>
+                <strong>{item.dome}</strong>
               </div>
               <div className="heritage-card-copy">
                 <p>{item.place}</p>

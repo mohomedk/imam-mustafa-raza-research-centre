@@ -34,6 +34,9 @@ test("server-renders the complete Noori experience", async () => {
   assert.match(html, /Maslak-e-Ala Hazrat Zinda Baad/);
   assert.match(html, /Huzoor Taajush Shariah/);
   assert.match(html, /The Noori Digital Library/);
+  assert.match(html, /The Green Dome/);
+  assert.match(html, /The Blue Dome/);
+  assert.match(html, /The Black &amp; White Striped Dome/);
   assert.match(html, /preview\.noori\.org\/og\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
