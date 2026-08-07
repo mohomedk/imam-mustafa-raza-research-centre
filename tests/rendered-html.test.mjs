@@ -37,6 +37,8 @@ test("server-renders the complete Noori experience", async () => {
   assert.match(html, /The Green Dome/);
   assert.match(html, /The Blue Dome/);
   assert.match(html, /The Black &amp; White Striped Dome/);
+  assert.match(html, /Sab Se Awla O Aala Hamara Nabi/);
+  assert.match(html, /959\.mp3/);
   assert.match(html, /preview\.noori\.org\/og\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
@@ -52,6 +54,9 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /className="skip-link"/);
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /aria-expanded=\{menuOpen\}/);
+  assert.match(page, /IntersectionObserver/);
+  assert.match(page, /data-reveal/);
+  assert.match(page, /preload="metadata"/);
   assert.match(page, /Taajush Shariah/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /@media \(max-width:\s*560px\)/);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 type Book = {
   title: string;
@@ -182,6 +182,31 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px" },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [activeCategory, query]);
+
   return (
     <main>
       <a className="skip-link" href="#main-content">
@@ -249,9 +274,33 @@ export default function Home() {
         <span className="star">✦</span>
       </section>
 
+      <section className="naat-section" data-reveal aria-labelledby="naat-title">
+        <div className="naat-art" aria-hidden="true">
+          <span lang="ur" dir="rtl">سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ</span>
+          <i>کلامِ اعلیٰ حضرت</i>
+        </div>
+        <div className="naat-content">
+          <p className="eyebrow gold">Listen · Kalam-e-Ala Hazrat</p>
+          <h2 id="naat-title">Sab Se Awla O Aala Hamara Nabi ﷺ</h2>
+          <p>
+            Listen with love and reverence to Ala Hazrat Imam Ahmad Raza Khan’s celebrated praise of the Beloved Prophet Muhammad ﷺ.
+          </p>
+          <audio controls preload="metadata">
+            <source src="https://data2.dawateislami.net/download/naat/ur/mp3/2010/959.mp3" type="audio/mpeg" />
+            Your browser does not support audio playback.
+          </audio>
+          <div className="audio-meta">
+            <span>Duration 06:47 · Playback begins only when selected</span>
+            <a href="https://www.dawateislami.net/medialibrary/959" target="_blank" rel="noreferrer">
+              Recording source ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="intro section-pad" id="about">
         <div className="section-kicker">Imam Mustafa Raza Research Centre</div>
-        <div className="intro-grid">
+        <div className="intro-grid" data-reveal>
           <h2>Knowledge that illuminates the mind and softens the heart.</h2>
           <div className="intro-copy">
             <p>
@@ -265,7 +314,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="intro-principles">
+        <div className="intro-principles" data-reveal>
           <div><span>01</span><strong>Authentic scholarship</strong></div>
           <div><span>02</span><strong>Love of Rasoolullah ﷺ</strong></div>
           <div><span>03</span><strong>Service to the Ummah</strong></div>
@@ -273,7 +322,7 @@ export default function Home() {
       </section>
 
       <section className="heritage section-pad" id="heritage">
-        <div className="heritage-heading">
+        <div className="heritage-heading" data-reveal>
           <div>
             <p className="eyebrow gold">Our spiritual heritage</p>
             <h2>Three sacred horizons.<br />One enduring devotion.</h2>
@@ -283,8 +332,13 @@ export default function Home() {
           </p>
         </div>
         <div className="heritage-grid">
-          {sacredPlaces.map((item) => (
-            <article className="heritage-card" key={item.place}>
+          {sacredPlaces.map((item, index) => (
+            <article
+              className="heritage-card"
+              key={item.place}
+              data-reveal
+              style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
+            >
               <div
                 className="heritage-image"
                 role="img"
@@ -306,7 +360,7 @@ export default function Home() {
       </section>
 
       <section className="lineage section-pad" id="lineage">
-        <div className="lineage-intro">
+        <div className="lineage-intro" data-reveal>
           <p className="eyebrow green">The living chain</p>
           <h2>Guided by the Awliya.<br />Nurtured by the Akabir.</h2>
           <p>
@@ -314,7 +368,7 @@ export default function Home() {
           </p>
         </div>
 
-        <article className="taajush-feature">
+        <article className="taajush-feature" data-reveal>
           <div className="taajush-monogram" aria-hidden="true">ت</div>
           <div className="taajush-copy">
             <p>Rahbar-e-Tariqat · Murshid-e-Kareem</p>
@@ -337,7 +391,7 @@ export default function Home() {
           <span>Our honoured spiritual and scholarly inheritance</span>
           <span>رضي الله تعالى عنهم أجمعين</span>
         </div>
-        <div className="chain-grid">
+        <div className="chain-grid" data-reveal>
           {nobleChain.map((name, index) => (
             <div key={name}>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -351,7 +405,7 @@ export default function Home() {
       </section>
 
       <section className="library section-pad" id="library">
-        <div className="library-heading">
+        <div className="library-heading" data-reveal>
           <div>
             <p className="eyebrow green">The Noori Digital Library</p>
             <h2>A treasury of knowledge,<br />freely shared.</h2>
@@ -361,7 +415,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="search-panel">
+        <div className="search-panel" data-reveal>
           <label htmlFor="book-search">Search the library</label>
           <div className="search-box">
             <span aria-hidden="true">⌕</span>
@@ -389,8 +443,13 @@ export default function Home() {
         </div>
 
         <div className="book-grid" aria-live="polite">
-          {filteredBooks.map((book) => (
-            <article className="book-card" key={book.title}>
+          {filteredBooks.map((book, index) => (
+            <article
+              className="book-card"
+              key={book.title}
+              data-reveal
+              style={{ "--reveal-delay": `${(index % 3) * 70}ms` } as CSSProperties}
+            >
               <a className="cover-wrap" href={book.href} target="_blank" rel="noreferrer" aria-label={`View ${book.title}`}>
                 <img src={book.cover} alt={`Cover of ${book.title}`} />
                 <span className="free-mark">Free PDF</span>
@@ -424,7 +483,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="quote-section">
+      <section className="quote-section" data-reveal>
         <div className="quote-ornament" aria-hidden="true">۞</div>
         <blockquote>
           “Islam is a nation of knowledge and wisdom. It is incumbent upon us to impart this knowledge of Deen to those around us.”
@@ -433,13 +492,17 @@ export default function Home() {
       </section>
 
       <section className="services section-pad" id="services">
-        <div className="services-title">
+        <div className="services-title" data-reveal>
           <p className="eyebrow gold">Our work</p>
           <h2>Service is part of<br />our scholarship.</h2>
         </div>
         <div className="service-list">
-          {services.map((service) => (
-            <article key={service.title}>
+          {services.map((service, index) => (
+            <article
+              key={service.title}
+              data-reveal
+              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+            >
               <span>{service.number}</span>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
@@ -449,7 +512,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="nurpath section-pad">
+      <section className="nurpath section-pad" data-reveal>
         <div className="nurpath-mark" aria-hidden="true">
           <span>ن</span>
         </div>
@@ -463,7 +526,7 @@ export default function Home() {
         <span className="coming-soon">Coming in a future phase</span>
       </section>
 
-      <section className="support section-pad" id="support">
+      <section className="support section-pad" id="support" data-reveal>
         <div>
           <p className="eyebrow green">Support the mission</p>
           <h2>Help sacred knowledge<br />travel further.</h2>

@@ -74,6 +74,7 @@ img {
   justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.23);
   color: white;
+  animation: header-arrive 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .brand {
@@ -181,6 +182,7 @@ img {
   width: min(760px, 60vw);
   margin-left: 8vw;
   padding-top: 6rem;
+  animation: hero-arrive 1s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .eyebrow,
@@ -309,6 +311,7 @@ blockquote {
   padding-right: 1.25rem;
   border-right: 1px solid var(--gold-light);
   text-transform: uppercase;
+  animation: side-arrive 0.9s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-side-note span {
@@ -368,6 +371,154 @@ blockquote {
 
 .star {
   color: var(--gold-light);
+  animation: star-breathe 3.8s ease-in-out infinite;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes header-arrive {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes side-arrive {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes star-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.naat-section {
+  position: relative;
+  min-height: 430px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.75fr) minmax(0, 1.25fr);
+  color: white;
+  background: var(--green-deep);
+  overflow: hidden;
+}
+
+.naat-section::after {
+  position: absolute;
+  content: "";
+  width: 560px;
+  height: 560px;
+  right: -280px;
+  bottom: -370px;
+  border: 1px solid rgba(226, 201, 143, 0.2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 60px rgba(226,201,143,0.035), 0 0 0 120px rgba(226,201,143,0.02);
+  pointer-events: none;
+}
+
+.naat-art {
+  position: relative;
+  z-index: 1;
+  min-height: 430px;
+  padding: 4.5rem 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  text-align: center;
+  background:
+    linear-gradient(rgba(126,18,27,0.88), rgba(91,11,18,0.91)),
+    url("https://noori.org/images/elements/slider/1742457552-99065.jpg") 18% center/cover;
+}
+
+.naat-art::before,
+.naat-art::after {
+  position: absolute;
+  content: "✦";
+  color: rgba(226,201,143,0.62);
+  font-size: 1rem;
+}
+
+.naat-art::before { top: 2rem; left: 2rem; }
+.naat-art::after { right: 2rem; bottom: 2rem; }
+
+.naat-art span {
+  max-width: 540px;
+  color: var(--gold-light);
+  font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
+  font-size: clamp(2.2rem, 4vw, 4.2rem);
+  line-height: 1.45;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.28);
+}
+
+.naat-art i {
+  color: rgba(255,255,255,0.72);
+  font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
+  font-size: 1.15rem;
+  font-style: normal;
+}
+
+.naat-content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3rem, 6vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.naat-content h2 {
+  max-width: 820px;
+  margin: 0;
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.naat-content > p:not(.eyebrow) {
+  max-width: 700px;
+  margin: 1.3rem 0 2rem;
+  color: rgba(255,255,255,0.66);
+}
+
+.naat-content audio {
+  width: min(760px, 100%);
+  height: 54px;
+  border-radius: 0;
+  accent-color: var(--gold);
+}
+
+.audio-meta {
+  width: min(760px, 100%);
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(255,255,255,0.48);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.audio-meta a {
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(226,201,143,0.45);
 }
 
 .section-pad {
@@ -1373,6 +1524,19 @@ footer {
     font-size: 0.8rem;
   }
 
+  .naat-section {
+    grid-template-columns: 1fr;
+  }
+
+  .naat-art {
+    min-height: 330px;
+    padding: 3.5rem 1.5rem;
+  }
+
+  .naat-content {
+    padding: 4rem 1.5rem;
+  }
+
   .intro-grid,
   .heritage-heading,
   .lineage-intro,
@@ -1484,6 +1648,23 @@ footer {
   .devotion-band p {
     font-size: 1.2rem;
     text-align: center;
+  }
+
+  .naat-art {
+    min-height: 280px;
+  }
+
+  .naat-art span {
+    font-size: 2.4rem;
+  }
+
+  .naat-content h2 {
+    font-size: 3.1rem;
+  }
+
+  .audio-meta {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .section-pad {
