@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { allNooriBooks } from "./books-data";
 
 type Book = {
   title: string;
@@ -9,13 +10,6 @@ type Book = {
   description: string;
   cover: string;
   href: string;
-};
-
-type RemoteBook = {
-  id: number;
-  title: string;
-  img: string;
-  link: string;
 };
 
 type PlaylistTrack = {
@@ -219,6 +213,25 @@ function inferBookCategory(title: string) {
   return "Aqeedah & Scholarship";
 }
 
+const curatedBooksByPath = new Map(
+  books.map((book) => [new URL(book.href).pathname, book]),
+);
+
+const completeBooks: Book[] = allNooriBooks.map((book) => {
+  const href = new URL(book.link, "https://noori.org/").toString();
+  const curated = curatedBooksByPath.get(new URL(href).pathname);
+  if (curated) return curated;
+
+  return {
+    title: book.title,
+    category: inferBookCategory(book.title),
+    language: /dutch|nederland|de weg/i.test(book.title) ? "Dutch" : "English / Urdu",
+    description: "A free publication from the complete Noori digital archive.",
+    cover: new URL(book.img, "https://noori.org/").toString(),
+    href,
+  };
+});
+
 const sacredPlaces = [
   {
     index: "01",
@@ -243,6 +256,104 @@ const sacredPlaces = [
     text: "We preserve and share the scholarship of Imam Ahmad Raza Khan رحمه الله and the Maslak-e-Ala Hazrat.",
     image: "https://noori.org/images/elements/slider/1742457547-11539.jpg",
     position: "0% center",
+  },
+];
+
+const sacredExperiences = [
+  {
+    place: "Madinah al-Munawwarah",
+    heading: "In the presence of the Beloved ﷺ",
+    description: "A reverent visual journey through the Rawdah al-Sharifah and the historic interior of Masjid an-Nabawi.",
+    notice: "The Sacred Chamber itself is enclosed and is not open for interior photography. These are authentic views of the Rawdah and Masjid an-Nabawi—not false claims of showing inside the blessed chamber.",
+    audioTitle: "Mustafa Jaan-e-Rehmat Pe Laakhon Salaam",
+    audio: "https://data2.dawateislami.net/download/short-clips/ur/mp3/2019/70441.mp3",
+    audioSource: "https://www.dawateislami.net/medialibrary/70441",
+    tour: "https://madainproject.com/riyad_ul_jannah_%28masjid_al_nabawi%29",
+    tourLabel: "Explore the Rawdah guide",
+    gallery: [
+      {
+        image: "https://www.aljazeeramubasher.net/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D8%A9.png?quality=80&resize=1200%2C800",
+        alt: "The empty Rawdah al-Sharifah with green carpet, decorated columns and hanging lamps",
+        caption: "The blessed Rawdah al-Sharifah",
+        source: "https://www.aljazeeramubasher.net/news/miscellaneous/2022/4/28/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%82-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%D8%A9",
+      },
+      {
+        image: "https://www.arabnews.pk/sites/default/files/styles/n_670_395/public/2020/05/29/2125606-2142691360.jpg?itok=iAnu6LXx",
+        alt: "An empty green-carpeted historic corridor inside Masjid an-Nabawi",
+        caption: "The historic prayer hall of Masjid an-Nabawi",
+        source: "https://www.arabnews.pk/node/1681896/saudi-arabia",
+      },
+      {
+        image: "https://cdn.jugantor.com/assets/news_photos/2020/05/30/image-310786-1590821049.jpg",
+        alt: "A serene empty interior passage in Masjid an-Nabawi",
+        caption: "A passage of tranquillity and light",
+        source: "https://www.jugantor.com/international/310786",
+      },
+    ],
+  },
+  {
+    place: "Baghdad Sharif",
+    heading: "At the threshold of Ghaus-e-Azam",
+    description: "A glimpse of the Qadiriyyah sanctuary and the luminous artistry surrounding the resting place of Shaykh Abd al-Qadir al-Jilani رحمه الله.",
+    notice: "The gallery is limited to architecture and the sacred interior; no portraits or photographs of people are included.",
+    audioTitle: "Nazara Ho Darbar Ka Ghaus-e-Azam",
+    audio: "https://data2.dawateislami.net/download/manqabat/ur/mp3/2013/9536.mp3",
+    audioSource: "https://www.dawateislami.net/medialibrary/9536",
+    tour: "https://www.360cities.net/en/image/7-125",
+    tourLabel: "Open the 360° shrine tour",
+    gallery: [
+      {
+        image: "https://pbs.twimg.com/media/GFbcCySXcAIEUn8.jpg",
+        alt: "Mirrored interior and chandelier above the shrine of Shaykh Abd al-Qadir al-Jilani",
+        caption: "The luminous interior beneath the sanctuary",
+        source: "https://x.com/iraq_places/status/1753831050554302966",
+      },
+      {
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Tomb_of_Abdul_Qadir_Jilani%2C_Baghdad.jpg",
+        alt: "The blue-tiled sanctuary of Shaykh Abd al-Qadir al-Jilani in Baghdad",
+        caption: "The Qadiriyyah sanctuary in Baghdad Sharif",
+        source: "https://commons.wikimedia.org/wiki/Category:Mausoleum_of_Abdul-Qadir_Gilani",
+      },
+      {
+        image: "https://noori.org/images/elements/slider/1742457547-11539.jpg",
+        alt: "A devotional view featuring the Baghdad sanctuary",
+        caption: "Baghdad Sharif in Noori’s original visual heritage",
+        source: "https://noori.org/",
+        position: "50% center",
+      },
+    ],
+  },
+  {
+    place: "Bareilly Sharif",
+    heading: "In the city of Ala Hazrat",
+    description: "A respectful view of the resting place and spiritual home of Imam Ahmad Raza Khan رحمه الله in Bareilly Sharif.",
+    notice: "Every selected image is focused on the sanctuary and its architecture, with no photographs of people displayed.",
+    audioTitle: "Maslak-e-Ala Hazrat Salamat Rahe",
+    audio: "https://data2.dawateislami.net/download/manqabat/ur/mp3/2013/9533.mp3",
+    audioSource: "https://www.dawateislami.net/medialibrary/9533",
+    tour: "https://www.tripadvisor.co.za/Attraction_Review-g1162490-d8630896-Reviews-Dargah_E_Aalahazrat_Bareilly_Sharif-Bareilly_Bareilly_District_Uttar_Pradesh.html",
+    tourLabel: "View the Bareilly Sharif gallery",
+    gallery: [
+      {
+        image: "https://cms.patrika.com/wp-content/uploads/2019/08/11/fb_img_1565504281303_4958554-m.jpg",
+        alt: "The flower-covered resting place of Ala Hazrat in Bareilly Sharif",
+        caption: "The resting place of Ala Hazrat رحمه الله",
+        source: "https://www.patrika.com/bareilly-news/dus-ka-dum-10-interesting-facts-related-to-dargah-ala-hazrat-4958554",
+      },
+      {
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Dargah_of_Alahazrat.jpg",
+        alt: "The illuminated sanctuary of Ala Hazrat in Bareilly Sharif",
+        caption: "The sanctuary illuminated at night",
+        source: "https://commons.wikimedia.org/wiki/File:Dargah_of_Alahazrat.jpg",
+      },
+      {
+        image: "https://noori.org/images/elements/slider/1742457547-11539.jpg",
+        alt: "A devotional view featuring the Bareilly Sharif sanctuary",
+        caption: "Bareilly Sharif in Noori’s original visual heritage",
+        source: "https://noori.org/",
+        position: "0% center",
+      },
+    ],
   },
 ];
 
@@ -286,27 +397,33 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [catalogBooks, setCatalogBooks] = useState<Book[]>(books);
-  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
   const [visibleBookCount, setVisibleBookCount] = useState(18);
   const [activeMessage, setActiveMessage] = useState(0);
   const [activeTrack, setActiveTrack] = useState(0);
+  const [activeExperience, setActiveExperience] = useState<number | null>(null);
+  const [activeGalleryImage, setActiveGalleryImage] = useState(0);
   const naatAudioRef = useRef<HTMLAudioElement>(null);
 
   const filteredBooks = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return catalogBooks.filter((book) => {
+    return completeBooks.filter((book) => {
       const matchesCategory =
         activeCategory === "All" || book.category === activeCategory;
       const haystack = `${book.title} ${book.category} ${book.language} ${book.description}`.toLowerCase();
       return matchesCategory && (!needle || haystack.includes(needle));
     });
-  }, [activeCategory, catalogBooks, query]);
+  }, [activeCategory, query]);
 
   const visibleBooks = filteredBooks.slice(0, visibleBookCount);
   const selectedTrack = alaHazratPlaylist[activeTrack];
+  const selectedExperience = activeExperience === null ? null : sacredExperiences[activeExperience];
 
   const closeMenu = () => setMenuOpen(false);
+  const openExperience = (index: number) => {
+    naatAudioRef.current?.pause();
+    setActiveGalleryImage(0);
+    setActiveExperience(index);
+  };
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -331,45 +448,7 @@ export default function Home() {
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [activeCategory, catalogBooks.length, query, visibleBookCount]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    void fetch("/api/books", { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error("Unable to load the complete library");
-        return response.json() as Promise<{ books: RemoteBook[] }>;
-      })
-      .then(({ books: remoteBooks }) => {
-        const curatedByPath = new Map(
-          books.map((book) => [new URL(book.href).pathname, book]),
-        );
-        const completeCatalogue = remoteBooks.map((book) => {
-          const href = new URL(book.link, "https://noori.org/").toString();
-          const curated = curatedByPath.get(new URL(href).pathname);
-          if (curated) return curated;
-
-          return {
-            title: book.title,
-            category: inferBookCategory(book.title),
-            language: /dutch|nederland|de weg/i.test(book.title) ? "Dutch" : "English / Urdu",
-            description: "A free publication from the complete Noori digital archive.",
-            cover: new URL(book.img, "https://noori.org/").toString(),
-            href,
-          };
-        });
-
-        setCatalogBooks(completeCatalogue);
-        setCatalogStatus("ready");
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setCatalogStatus("error");
-      });
-
-    return () => controller.abort();
-  }, []);
+  }, [activeCategory, query, visibleBookCount]);
 
   useEffect(() => {
     setVisibleBookCount(18);
@@ -383,6 +462,21 @@ export default function Home() {
     );
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (activeExperience === null) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveExperience(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [activeExperience]);
 
   useEffect(() => {
     const audio = naatAudioRef.current;
@@ -599,24 +693,118 @@ export default function Home() {
               data-reveal
               style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
             >
-              <div
-                className="heritage-image"
-                role="img"
-                aria-label={`Sacred view associated with ${item.place}`}
-                style={{ backgroundImage: `url(${item.image})`, backgroundPosition: item.position }}
+              <button
+                className="heritage-card-button"
+                type="button"
+                onClick={() => openExperience(index)}
+                aria-label={`Open the ${item.place} gallery and recitation`}
               >
-                <span>{item.index}</span>
-              </div>
-              <div className="heritage-card-copy">
-                <p>{item.place}</p>
-                <h3>{item.title}</h3>
-                <div className="gold-rule" />
-                <span>{item.text}</span>
-              </div>
+                <div
+                  className="heritage-image"
+                  role="img"
+                  aria-label={`Sacred view associated with ${item.place}`}
+                  style={{ backgroundImage: `url(${item.image})`, backgroundPosition: item.position }}
+                >
+                  <span>{item.index}</span>
+                  <i>Open gallery + recitation</i>
+                </div>
+                <div className="heritage-card-copy">
+                  <p>{item.place}</p>
+                  <h3>{item.title}</h3>
+                  <div className="gold-rule" />
+                  <span>{item.text}</span>
+                  <b>Enter the experience <span aria-hidden="true">↗</span></b>
+                </div>
+              </button>
             </article>
           ))}
         </div>
       </section>
+
+      {selectedExperience && (
+        <div
+          className="sacred-modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setActiveExperience(null);
+          }}
+        >
+          <section
+            className="sacred-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sacred-modal-title"
+          >
+            <button
+              className="sacred-modal-close"
+              type="button"
+              onClick={() => setActiveExperience(null)}
+              aria-label="Close the sacred gallery"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+
+            <div className="sacred-modal-visual">
+              <figure>
+                <img
+                  key={selectedExperience.gallery[activeGalleryImage].image}
+                  src={selectedExperience.gallery[activeGalleryImage].image}
+                  alt={selectedExperience.gallery[activeGalleryImage].alt}
+                  style={{ objectPosition: selectedExperience.gallery[activeGalleryImage].position ?? "center" }}
+                />
+                <figcaption>
+                  <span>{selectedExperience.gallery[activeGalleryImage].caption}</span>
+                  <a
+                    href={selectedExperience.gallery[activeGalleryImage].source}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Image source ↗
+                  </a>
+                </figcaption>
+              </figure>
+
+              <div className="sacred-thumbnails" aria-label="Choose a gallery image">
+                {selectedExperience.gallery.map((image, index) => (
+                  <button
+                    key={image.image}
+                    type="button"
+                    className={index === activeGalleryImage ? "active" : ""}
+                    onClick={() => setActiveGalleryImage(index)}
+                    aria-label={`Show image ${index + 1}: ${image.caption}`}
+                    aria-current={index === activeGalleryImage ? "true" : undefined}
+                  >
+                    <img src={image.image} alt="" style={{ objectPosition: image.position ?? "center" }} />
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="sacred-modal-copy">
+              <p className="eyebrow gold">A sacred visual journey · {selectedExperience.place}</p>
+              <h2 id="sacred-modal-title">{selectedExperience.heading}</h2>
+              <p className="sacred-description">{selectedExperience.description}</p>
+              <p className="sacred-notice">{selectedExperience.notice}</p>
+
+              <div className="sacred-recitation">
+                <span>Now playing</span>
+                <h3>{selectedExperience.audioTitle}</h3>
+                <audio controls autoPlay preload="metadata" src={selectedExperience.audio}>
+                  Your browser does not support audio playback.
+                </audio>
+                <a href={selectedExperience.audioSource} target="_blank" rel="noreferrer">
+                  Recording source ↗
+                </a>
+              </div>
+
+              <a className="sacred-tour-link" href={selectedExperience.tour} target="_blank" rel="noreferrer">
+                {selectedExperience.tourLabel} <span>↗</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      )}
 
       <section className="lineage section-pad" id="lineage">
         <div className="lineage-intro" data-reveal>
@@ -685,9 +873,7 @@ export default function Home() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by title, topic or collection…"
             />
-            <span className="search-count">
-              {catalogStatus === "loading" ? "Loading the complete archive…" : `${filteredBooks.length.toLocaleString()} titles`}
-            </span>
+            <span className="search-count">{filteredBooks.length.toLocaleString()} titles</span>
           </div>
           <div className="category-row" aria-label="Filter books by category">
             {categories.map((category) => (
@@ -747,10 +933,6 @@ export default function Home() {
               Load 18 more books <span>↓</span>
             </button>
           </div>
-        )}
-
-        {catalogStatus === "error" && (
-          <p className="catalog-note">The full catalogue could not refresh just now, so the featured collection is being shown.</p>
         )}
 
         <div className="library-footer">
