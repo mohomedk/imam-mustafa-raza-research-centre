@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 type Book = {
   title: string;
@@ -166,6 +166,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const naatAudioRef = useRef<HTMLAudioElement>(null);
 
   const filteredBooks = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -203,6 +204,29 @@ export default function Home() {
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [activeCategory, query]);
+
+  useEffect(() => {
+    const audio = naatAudioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.75;
+
+    const removeFallbackListeners = () => {
+      document.removeEventListener("pointerdown", startPlayback);
+      document.removeEventListener("keydown", startPlayback);
+    };
+
+    const startPlayback = () => {
+      void audio.play().then(removeFallbackListeners).catch(() => undefined);
+    };
+
+    void audio.play().then(removeFallbackListeners).catch(() => {
+      document.addEventListener("pointerdown", startPlayback, { once: true });
+      document.addEventListener("keydown", startPlayback, { once: true });
+    });
+
+    return removeFallbackListeners;
+  }, []);
 
   return (
     <main>
@@ -282,12 +306,12 @@ export default function Home() {
           <p>
             Listen with love and reverence to Ala Hazrat Imam Ahmad Raza Khan’s celebrated praise of the Beloved Prophet Muhammad ﷺ.
           </p>
-          <audio controls preload="metadata">
+          <audio ref={naatAudioRef} controls autoPlay preload="auto">
             <source src="https://data2.dawateislami.net/download/naat/ur/mp3/2010/959.mp3" type="audio/mpeg" />
             Your browser does not support audio playback.
           </audio>
           <div className="audio-meta">
-            <span>Duration 06:47 · Playback begins only when selected</span>
+            <span>Duration 06:47 · Autoplay enabled</span>
             <a href="https://www.dawateislami.net/medialibrary/959" target="_blank" rel="noreferrer">
               Recording source ↗
             </a>
