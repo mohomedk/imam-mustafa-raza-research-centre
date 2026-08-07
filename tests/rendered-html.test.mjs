@@ -38,16 +38,21 @@ test("server-renders the complete Noori experience", async () => {
   assert.match(html, /Sab Se Awla O Aala Hamara Nabi/);
   assert.match(html, /959\.mp3/);
   assert.match(html, /autoplay/i);
+  assert.match(html, /Messages from the heart/);
+  assert.match(html, /Small notes/);
+  assert.match(html, /Ala Hazrat kalam playlist/i);
+  assert.match(html, /Track.*1.*of.*9/s);
   assert.match(html, /preview\.noori\.org\/og\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
 
 test("ships responsive, accessible product code without starter artifacts", async () => {
-  const [page, css, layout, packageJson] = await Promise.all([
+  const [page, css, layout, packageJson, booksRoute] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../app/api/books/route.ts", import.meta.url), "utf8"),
   ]);
 
   assert.match(page, /className="skip-link"/);
@@ -57,11 +62,17 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /data-reveal/);
   assert.match(page, /preload="auto"/);
   assert.match(page, /naatAudioRef/);
+  assert.match(page, /alaHazratPlaylist/);
+  assert.match(page, /fetch\("\/api\/books"/);
+  assert.match(page, /visibleBookCount/);
+  assert.match(page, /1742457853-94822\.jpg/);
   assert.match(page, /Taajush Shariah/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /@media \(max-width:\s*560px\)/);
   assert.match(layout, /summary_large_image/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
+  assert.match(booksRoute, /resources\/processors\/resources\.php/);
+  assert.match(booksRoute, /form\.set\("limit", "500"\)/);
   await access(new URL("../public/og.png", import.meta.url));
 });

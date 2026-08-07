@@ -11,6 +11,21 @@ type Book = {
   href: string;
 };
 
+type RemoteBook = {
+  id: number;
+  title: string;
+  img: string;
+  link: string;
+};
+
+type PlaylistTrack = {
+  title: string;
+  urdu: string;
+  duration: string;
+  audio: string;
+  source: string;
+};
+
 const books: Book[] = [
   {
     title: "22 Reflections from Fataawa Razviyyah",
@@ -88,16 +103,121 @@ const books: Book[] = [
 
 const categories = [
   "All",
-  "Aqeedah & Scholarship",
+  "Bahaar-e-Shariat",
   "Ala Hazrat",
-  "Fiqh & Worship",
-  "Fataawa",
-  "Children & Families",
-  "Qur’an & Tafsir",
   "Taajush Shariah",
   "Mufti-e-Azam Hind",
+  "Aqeedah & Scholarship",
+  "Fiqh & Worship",
+  "Qur’an & Tafsir",
+  "Seerah & Devotion",
+  "Hadith",
+  "Children & Families",
+  "Dutch Books",
+  "Newsletters",
   "Akabir-e-Ahl-e-Sunnat",
 ];
+
+const messages = [
+  {
+    image: "https://noori.org/images/elements/slider/1742457853-94822.jpg",
+    alt: "Our Guiding Lights — Huzoor Taajush Shariah and Huzoor Muhaddith-e-Kabeer",
+    label: "Our guiding lights",
+  },
+  {
+    image: "https://noori.org/images/elements/slider/1742457856-33398.jpg",
+    alt: "Maslak-e-Ala Hazrat Zinda Baad",
+    label: "Our enduring identity",
+  },
+  {
+    image: "https://noori.org/images/elements/slider/1742457859-95663.jpg",
+    alt: "Love for Rasoolullah is the soul of Imaan",
+    label: "The soul of Imaan",
+  },
+];
+
+const alaHazratPlaylist: PlaylistTrack[] = [
+  {
+    title: "Sab Se Awla O Aala Hamara Nabi ﷺ",
+    urdu: "سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ",
+    duration: "06:47",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2010/959.mp3",
+    source: "https://www.dawateislami.net/medialibrary/959",
+  },
+  {
+    title: "Un Ki Mehak Ne Dil Ke Ghunche Khila Diye Hain",
+    urdu: "ان کی مہک نے دل کے غنچے کھلا دیے ہیں",
+    duration: "05:49",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2002/620.mp3",
+    source: "https://www.dawateislami.net/medialibrary/620",
+  },
+  {
+    title: "Wah Kya Jood-o-Karam Hai Shah-e-Batha Tera",
+    urdu: "واہ کیا جود و کرم ہے شاہِ بطحہ تیرا",
+    duration: "11:48",
+    audio: "https://data2.dawateislami.net/download/short-clips/ur/mp3/2021/89468.mp3",
+    source: "https://www.dawateislami.net/medialibrary/89468",
+  },
+  {
+    title: "Mustafa Jaan-e-Rehmat Pe Laakhon Salaam",
+    urdu: "مصطفیٰ جانِ رحمت پہ لاکھوں سلام",
+    duration: "06:27",
+    audio: "https://data2.dawateislami.net/download/short-clips/ur/mp3/2019/70441.mp3",
+    source: "https://www.dawateislami.net/medialibrary/70441",
+  },
+  {
+    title: "Lam Yaati Nazeeruka Fi Nazarin",
+    urdu: "لم یأت نظیرک فی نظر",
+    duration: "07:37",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2023/126954.mp3",
+    source: "https://www.dawateislami.net/medialibrary/126954",
+  },
+  {
+    title: "Ajab Rang Par Hai Bahaar-e-Madinah",
+    urdu: "عجب رنگ پر ہے بہارِ مدینہ",
+    duration: "06:10",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2023/129277.mp3",
+    source: "https://www.dawateislami.net/medialibrary/129277",
+  },
+  {
+    title: "Phir Ke Gali Gali Tabah",
+    urdu: "پھر کے گلی گلی تباہ",
+    duration: "07:32",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2025/169014.mp3",
+    source: "https://www.dawateislami.net/medialibrary/169014",
+  },
+  {
+    title: "Arsh-e-Haq Hai Masnad-e-Rif‘at Rasoolullah ﷺ Ki",
+    urdu: "عرشِ حق ہے مسندِ رفعت رسول اللہ ﷺ کی",
+    duration: "06:28",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2013/9839.mp3",
+    source: "https://www.dawateislami.net/medialibrary/9839",
+  },
+  {
+    title: "Sarwar Kahun Ke Malik-o-Maula Kahun Tujhe",
+    urdu: "سرور کہوں کہ مالک و مولا کہوں تجھے",
+    duration: "07:16",
+    audio: "https://data2.dawateislami.net/download/naat/ur/mp3/2022/111505.mp3",
+    source: "https://www.dawateislami.net/medialibrary/111505",
+  },
+];
+
+function inferBookCategory(title: string) {
+  const value = title.toLowerCase();
+  if (/bahaar|bahar[ -]?e[ -]?shariat/.test(value)) return "Bahaar-e-Shariat";
+  if (/taaj|tajush|akhtar raza|azhari/.test(value)) return "Taajush Shariah";
+  if (/mufti[ -]?e[ -]?azam|mustafa raza/.test(value)) return "Mufti-e-Azam Hind";
+  if (/aala hazrat|ala hazrat|ahmad raza|raza khan|fataawa raz/.test(value)) return "Ala Hazrat";
+  if (/qur|kanzul|kanz ul|tafsir|tafseer|khazain/.test(value)) return "Qur’an & Tafsir";
+  if (/hadith|hadees|bukhari|muslim shareef/.test(value)) return "Hadith";
+  if (/hajj|umrah|salaah|salah|namaz|wudu|zakaat|ramadan|fast|nikaah|nikah|talaaq|fiqh|shariat|shari'at|fatwa|fatawa/.test(value)) return "Fiqh & Worship";
+  if (/child|children|madressa|madrasa|student|parent/.test(value)) return "Children & Families";
+  if (/dutch|nederland|weg naar madinah|de weg/.test(value)) return "Dutch Books";
+  if (/newsletter|way to madinah|way to madina/.test(value)) return "Newsletters";
+  if (/seerah|sirah|rasool|prophet|madinah|madina|naat|milad|meelad|durood|salaam|salam/.test(value)) return "Seerah & Devotion";
+  if (/life|sketch|guardian|ghaus|jilani|kabeer|sadrush|awliya|wali|shah turab/.test(value)) return "Akabir-e-Ahl-e-Sunnat";
+  return "Aqeedah & Scholarship";
+}
 
 const sacredPlaces = [
   {
@@ -166,17 +286,25 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [catalogBooks, setCatalogBooks] = useState<Book[]>(books);
+  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [visibleBookCount, setVisibleBookCount] = useState(18);
+  const [activeMessage, setActiveMessage] = useState(0);
+  const [activeTrack, setActiveTrack] = useState(0);
   const naatAudioRef = useRef<HTMLAudioElement>(null);
 
   const filteredBooks = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return books.filter((book) => {
+    return catalogBooks.filter((book) => {
       const matchesCategory =
         activeCategory === "All" || book.category === activeCategory;
       const haystack = `${book.title} ${book.category} ${book.language} ${book.description}`.toLowerCase();
       return matchesCategory && (!needle || haystack.includes(needle));
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, catalogBooks, query]);
+
+  const visibleBooks = filteredBooks.slice(0, visibleBookCount);
+  const selectedTrack = alaHazratPlaylist[activeTrack];
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -203,7 +331,58 @@ export default function Home() {
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
+  }, [activeCategory, catalogBooks.length, query, visibleBookCount]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    void fetch("/api/books", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Unable to load the complete library");
+        return response.json() as Promise<{ books: RemoteBook[] }>;
+      })
+      .then(({ books: remoteBooks }) => {
+        const curatedByPath = new Map(
+          books.map((book) => [new URL(book.href).pathname, book]),
+        );
+        const completeCatalogue = remoteBooks.map((book) => {
+          const href = new URL(book.link, "https://noori.org/").toString();
+          const curated = curatedByPath.get(new URL(href).pathname);
+          if (curated) return curated;
+
+          return {
+            title: book.title,
+            category: inferBookCategory(book.title),
+            language: /dutch|nederland|de weg/i.test(book.title) ? "Dutch" : "English / Urdu",
+            description: "A free publication from the complete Noori digital archive.",
+            cover: new URL(book.img, "https://noori.org/").toString(),
+            href,
+          };
+        });
+
+        setCatalogBooks(completeCatalogue);
+        setCatalogStatus("ready");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setCatalogStatus("error");
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    setVisibleBookCount(18);
   }, [activeCategory, query]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setActiveMessage((current) => (current + 1) % messages.length),
+      5500,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const audio = naatAudioRef.current;
@@ -226,7 +405,7 @@ export default function Home() {
     });
 
     return removeFallbackListeners;
-  }, []);
+  }, [activeTrack]);
 
   return (
     <main>
@@ -243,6 +422,7 @@ export default function Home() {
         </a>
         <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Primary navigation">
           <a href="#library" onClick={closeMenu}>Library</a>
+          <a href="#messages" onClick={closeMenu}>Messages</a>
           <a href="#heritage" onClick={closeMenu}>Our heritage</a>
           <a href="#services" onClick={closeMenu}>Our work</a>
           <a href="#about" onClick={closeMenu}>About</a>
@@ -297,25 +477,47 @@ export default function Home() {
 
       <section className="naat-section" data-reveal aria-labelledby="naat-title">
         <div className="naat-art" aria-hidden="true">
-          <span lang="ur" dir="rtl">سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ</span>
+          <span lang="ur" dir="rtl" key={selectedTrack.urdu}>{selectedTrack.urdu}</span>
           <i>کلامِ اعلیٰ حضرت</i>
         </div>
         <div className="naat-content">
-          <p className="eyebrow gold">Listen · Kalam-e-Ala Hazrat</p>
-          <h2 id="naat-title">Sab Se Awla O Aala Hamara Nabi ﷺ</h2>
+          <p className="eyebrow gold">Listen · The Kalam of Ala Hazrat</p>
+          <h2 id="naat-title">{selectedTrack.title}</h2>
           <p>
-            Listen with love and reverence to Ala Hazrat Imam Ahmad Raza Khan’s celebrated praise of the Beloved Prophet Muhammad ﷺ.
+            A growing playlist of the celebrated poetry of Ala Hazrat Imam Ahmad Raza Khan رحمه الله in praise of the Beloved Prophet Muhammad ﷺ.
           </p>
-          <audio ref={naatAudioRef} controls autoPlay preload="auto">
-            <source src="https://data2.dawateislami.net/download/naat/ur/mp3/2010/959.mp3" type="audio/mpeg" />
+          <audio
+            ref={naatAudioRef}
+            controls
+            autoPlay
+            preload="auto"
+            src={selectedTrack.audio}
+            onEnded={() => setActiveTrack((current) => (current + 1) % alaHazratPlaylist.length)}
+          >
             Your browser does not support audio playback.
           </audio>
           <div className="audio-meta">
-            <span>Duration 06:47 · Autoplay enabled</span>
-            <a href="https://www.dawateislami.net/medialibrary/959" target="_blank" rel="noreferrer">
+            <span>Track {activeTrack + 1} of {alaHazratPlaylist.length} · {selectedTrack.duration} · Autoplay enabled</span>
+            <a href={selectedTrack.source} target="_blank" rel="noreferrer">
               Recording source ↗
             </a>
           </div>
+          <ol className="naat-playlist" aria-label="Ala Hazrat kalam playlist">
+            {alaHazratPlaylist.map((track, index) => (
+              <li key={track.audio}>
+                <button
+                  type="button"
+                  className={index === activeTrack ? "active" : ""}
+                  aria-current={index === activeTrack ? "true" : undefined}
+                  onClick={() => setActiveTrack(index)}
+                >
+                  <span className="playlist-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="playlist-title">{track.title}</span>
+                  <span className="playlist-duration">{track.duration}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -339,6 +541,43 @@ export default function Home() {
           <div><span>01</span><strong>Authentic scholarship</strong></div>
           <div><span>02</span><strong>Love of Rasoolullah ﷺ</strong></div>
           <div><span>03</span><strong>Service to the Ummah</strong></div>
+        </div>
+      </section>
+
+      <section className="messages-section section-pad" id="messages" data-reveal aria-labelledby="messages-title">
+        <div className="messages-copy">
+          <p className="eyebrow gold">Messages from the heart</p>
+          <h2 id="messages-title">Small notes.<br />Enduring truths.</h2>
+          <p>
+            The beloved messages from the original Noori website, preserved as part of the Centre’s spiritual voice.
+          </p>
+          <div className="message-controls" aria-label="Choose a message">
+            {messages.map((message, index) => (
+              <button
+                type="button"
+                key={message.image}
+                className={index === activeMessage ? "active" : ""}
+                aria-label={`Show message ${index + 1}: ${message.label}`}
+                aria-current={index === activeMessage ? "true" : undefined}
+                onClick={() => setActiveMessage(index)}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {message.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="message-stage" aria-live="polite">
+          <img
+            key={messages[activeMessage].image}
+            src={messages[activeMessage].image}
+            alt={messages[activeMessage].alt}
+          />
+          <div className="message-counter">
+            <span>{String(activeMessage + 1).padStart(2, "0")}</span>
+            <i />
+            <span>{String(messages.length).padStart(2, "0")}</span>
+          </div>
         </div>
       </section>
 
@@ -446,7 +685,9 @@ export default function Home() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by title, topic or collection…"
             />
-            <span className="search-count">{filteredBooks.length.toString().padStart(2, "0")} titles</span>
+            <span className="search-count">
+              {catalogStatus === "loading" ? "Loading the complete archive…" : `${filteredBooks.length.toLocaleString()} titles`}
+            </span>
           </div>
           <div className="category-row" aria-label="Filter books by category">
             {categories.map((category) => (
@@ -463,7 +704,7 @@ export default function Home() {
         </div>
 
         <div className="book-grid" aria-live="polite">
-          {filteredBooks.map((book, index) => (
+          {visibleBooks.map((book, index) => (
             <article
               className="book-card"
               key={book.title}
@@ -495,8 +736,25 @@ export default function Home() {
           )}
         </div>
 
+        {visibleBooks.length < filteredBooks.length && (
+          <div className="load-more-wrap">
+            <p>Showing {visibleBooks.length.toLocaleString()} of {filteredBooks.length.toLocaleString()} matching titles</p>
+            <button
+              className="button button-green"
+              type="button"
+              onClick={() => setVisibleBookCount((count) => count + 18)}
+            >
+              Load 18 more books <span>↓</span>
+            </button>
+          </div>
+        )}
+
+        {catalogStatus === "error" && (
+          <p className="catalog-note">The full catalogue could not refresh just now, so the featured collection is being shown.</p>
+        )}
+
         <div className="library-footer">
-          <p><strong>Hundreds of publications.</strong> One growing, freely accessible archive.</p>
+          <p><strong>The complete Noori catalogue.</strong> Hundreds of publications in one searchable, freely accessible archive.</p>
           <a className="button button-green" href="https://noori.org/books/subcat/3/library" target="_blank" rel="noreferrer">
             Browse the complete library <span>↗</span>
           </a>

@@ -540,6 +540,68 @@ blockquote {
   border-bottom: 1px solid rgba(226,201,143,0.45);
 }
 
+.naat-playlist {
+  width: min(760px, 100%);
+  max-height: 330px;
+  margin: 2rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid rgba(255,255,255,0.13);
+  scrollbar-color: var(--gold) rgba(255,255,255,0.08);
+  scrollbar-width: thin;
+}
+
+.naat-playlist li {
+  margin: 0;
+}
+
+.naat-playlist button {
+  width: 100%;
+  min-height: 58px;
+  padding: 0.75rem 0.8rem;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.11);
+  color: rgba(255,255,255,0.7);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: color 180ms ease, background 180ms ease, padding-left 180ms ease;
+}
+
+.naat-playlist button:hover,
+.naat-playlist button:focus-visible,
+.naat-playlist button.active {
+  padding-left: 1.15rem;
+  color: white;
+  background: rgba(226,201,143,0.1);
+}
+
+.naat-playlist button.active {
+  box-shadow: inset 3px 0 0 var(--gold-light);
+}
+
+.playlist-number,
+.playlist-duration {
+  color: var(--gold-light);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.playlist-title {
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .section-pad {
   padding: clamp(5.5rem, 9vw, 10rem) 7vw;
 }
@@ -618,6 +680,104 @@ blockquote {
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.2rem, 1.8vw, 1.65rem);
   font-weight: 600;
+}
+
+.messages-section {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.58fr) minmax(0, 1.42fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: center;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(226,201,143,0.12), transparent 32%),
+    var(--red-deep);
+}
+
+.messages-copy h2 {
+  margin: 0;
+  font-size: clamp(3rem, 5vw, 6rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.messages-copy > p:not(.eyebrow) {
+  max-width: 490px;
+  margin: 1.5rem 0 2.5rem;
+  color: rgba(255,255,255,0.64);
+}
+
+.message-controls {
+  display: grid;
+  border-top: 1px solid rgba(255,255,255,0.16);
+}
+
+.message-controls button {
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.52);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.message-controls button:hover,
+.message-controls button:focus-visible,
+.message-controls button.active {
+  color: var(--gold-light);
+  transform: translateX(6px);
+}
+
+.message-controls button span {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.message-stage {
+  position: relative;
+  padding: clamp(1rem, 2vw, 1.8rem);
+  border: 1px solid rgba(226,201,143,0.4);
+  background: rgba(255,255,255,0.035);
+  box-shadow: 0 35px 80px rgba(28,0,4,0.42);
+}
+
+.message-stage img {
+  width: 100%;
+  aspect-ratio: 756 / 340;
+  display: block;
+  object-fit: cover;
+  animation: message-arrive 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.message-counter {
+  padding-top: 1.1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  color: var(--gold-light);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.message-counter i {
+  height: 1px;
+  background: rgba(226,201,143,0.35);
+}
+
+@keyframes message-arrive {
+  from { opacity: 0; filter: blur(7px); transform: scale(0.975); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
 }
 
 .heritage {
@@ -1155,6 +1315,35 @@ blockquote {
   cursor: pointer;
 }
 
+.load-more-wrap {
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.load-more-wrap p,
+.catalog-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.load-more-wrap .button {
+  border: 0;
+  cursor: pointer;
+}
+
+.catalog-note {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
 .library-footer {
   margin-top: 5rem;
   padding-top: 2rem;
@@ -1545,6 +1734,23 @@ footer {
     padding: 4rem 1.5rem;
   }
 
+  .messages-section {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .message-controls {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    border-top: 0;
+  }
+
+  .message-controls button {
+    grid-template-columns: 1fr;
+    align-content: start;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+
   .intro-grid,
   .heritage-heading,
   .lineage-intro,
@@ -1631,6 +1837,39 @@ footer {
 
   .hero h1 {
     font-size: clamp(3.25rem, 15vw, 4.7rem);
+  }
+
+  .naat-playlist {
+    max-height: 300px;
+  }
+
+  .naat-playlist button {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    padding-inline: 0.45rem;
+  }
+
+  .messages-section {
+    padding-inline: 1.1rem;
+  }
+
+  .messages-copy h2 {
+    font-size: clamp(3rem, 16vw, 4.6rem);
+  }
+
+  .message-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .message-controls button {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .message-stage {
+    padding: 0.7rem;
+  }
+
+  .playlist-title {
+    font-size: 0.72rem;
   }
 
   .hero-actions {
