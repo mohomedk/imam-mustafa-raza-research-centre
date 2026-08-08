@@ -89,6 +89,8 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /180438\.mp3/);
   assert.match(page, /180440\.mp3/);
   assert.match(page, /Hamari Hai Dua, Shah-e-Ghaus-ul-Wara/);
+  assert.match(page, /Shah Turab-ul-Haq Piya/);
+  assert.doesNotMatch(page, /70681/);
   assert.doesNotMatch(page, /<iframe/);
   assert.doesNotMatch(page, /Recording source ↗|Image source ↗/);
   assert.doesNotMatch(page, /px-0G6eN4ew/);
@@ -130,4 +132,7 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   await access(new URL("../public/noori-heritage-wheel.png", import.meta.url));
   await access(new URL("../public/noori-minimum-resources.png", import.meta.url));
   await access(new URL("../public/noori-taajush-emblem.png", import.meta.url));
+  await access(new URL("../public/ghaus-interior-zarih.jpg", import.meta.url));
+  await access(new URL("../public/ghaus-interior-sanctuary.jpg", import.meta.url));
+  await access(new URL("../public/ghaus-interior-threshold.jpg", import.meta.url));
 });
