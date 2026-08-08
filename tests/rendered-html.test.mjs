@@ -84,7 +84,7 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /180438\.mp3/);
   assert.match(page, /180440\.mp3/);
   assert.match(page, /Hamari Hai Dua, Shah-e-Ghaus-ul-Wara/);
-  assert.match(page, /voice-only, instrument-free rendition is verified/);
+  assert.match(page, /youtube-nocookie\.com\/embed\/li8ZPZZ86kA/);
   assert.doesNotMatch(page, /px-0G6eN4ew/);
   assert.doesNotMatch(page, /70441|9533|9536|174300|2002\/620|2021\/89468|2013\/9839/);
   assert.match(page, /Tomb_of_Abdul_Qadir_Jilani/);

@@ -360,8 +360,8 @@ const sacredExperiences = [
     notice: "The gallery is limited to architecture and the sacred interior; no portraits or photographs of people are included.",
     audioTitle: "Hamari Hai Dua, Shah-e-Ghaus-ul-Wara",
     audio: null,
-    videoEmbed: null,
-    audioSource: "",
+    videoEmbed: "https://www.youtube-nocookie.com/embed/li8ZPZZ86kA?autoplay=1&rel=0&playsinline=1",
+    audioSource: "https://www.youtube.com/watch?v=li8ZPZZ86kA",
     tour: "https://www.360cities.net/en/image/7-125",
     tourLabel: "Open the 360° shrine tour",
     gallery: [
@@ -527,8 +527,8 @@ const nobleChain: LineageFigure[] = [
     biographySource: "https://www.dawateislami.net/events/en/abdul-qadir-jilani",
     audioTitle: "Hamari Hai Dua, Shah-e-Ghaus-ul-Wara",
     audio: null,
-    videoEmbed: null,
-    audioSource: "",
+    videoEmbed: "https://www.youtube-nocookie.com/embed/li8ZPZZ86kA?autoplay=1&rel=0&playsinline=1",
+    audioSource: "https://www.youtube.com/watch?v=li8ZPZZ86kA",
   },
   {
     name: "Sultan-ul-Hind Khwaja Ghareeb Nawaz",
