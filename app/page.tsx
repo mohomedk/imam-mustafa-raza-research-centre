@@ -1044,7 +1044,7 @@ export default function Home() {
           <article className="foundation-card foundation-founded">
             <figure className="foundation-emblem">
               <span aria-hidden="true">01</span>
-              <img src="/noori-founded.png" alt="The original Noori spiritual heritage emblem" />
+              <img src="/noori-heritage-wheel.png" alt="The original Noori spiritual heritage emblem" />
             </figure>
             <div className="foundation-card-copy">
               <p>Founded</p>

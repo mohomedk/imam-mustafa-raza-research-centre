@@ -99,7 +99,7 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /FJPzv4hijoo/);
   assert.match(page, /function TaajushCrownArtwork/);
   assert.match(page, /\/noori-taajush-emblem\.png/);
-  assert.match(page, /\/noori-founded\.png/);
+  assert.match(page, /\/noori-heritage-wheel\.png/);
   assert.match(page, /\/noori-minimum-resources\.png/);
   assert.match(page, /openTaajushStory/);
   assert.match(page, /nobleChain\.map[\s\S]*?<button[\s\S]*?aria-haspopup="dialog"/);
@@ -124,7 +124,7 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(booksData, /export const allNooriBooks/);
   assert.equal((booksData.match(/"id":/g) ?? []).length, 358);
   await access(new URL("../public/og.png", import.meta.url));
-  await access(new URL("../public/noori-founded.png", import.meta.url));
+  await access(new URL("../public/noori-heritage-wheel.png", import.meta.url));
   await access(new URL("../public/noori-minimum-resources.png", import.meta.url));
   await access(new URL("../public/noori-taajush-emblem.png", import.meta.url));
 });
