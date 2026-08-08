@@ -168,9 +168,7 @@ img {
   display: flex;
   align-items: center;
   background:
-    radial-gradient(circle at 78% 32%, rgba(226, 201, 143, 0.24), transparent 20%),
-    radial-gradient(circle at 83% 71%, rgba(20, 124, 91, 0.44), transparent 30%),
-    linear-gradient(128deg, #041712 0%, #082f25 44%, #0b4b39 72%, #061d17 100%);
+    #041712 url("https://noori.org/images/elements/slider/1742457547-11539.jpg") center / cover no-repeat;
   overflow: hidden;
 }
 
