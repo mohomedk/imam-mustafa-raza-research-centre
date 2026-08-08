@@ -2851,6 +2851,8 @@ footer {
   .site-header {
     position: absolute;
     padding: 0 1.25rem;
+    animation: none;
+    transform: none;
   }
 
   .brand {
