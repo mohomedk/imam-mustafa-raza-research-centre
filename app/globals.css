@@ -1356,9 +1356,13 @@ blockquote {
 
 .sacred-modal-visual {
   min-width: 0;
+  max-height: 94vh;
   padding: clamp(1rem, 2vw, 2rem);
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   background: #030f0c;
 }
 
@@ -3140,6 +3144,12 @@ footer {
   .sacred-modal-visual figure > img {
     min-height: 360px;
     max-height: 54vh;
+  }
+
+  .sacred-modal-visual {
+    max-height: none;
+    overflow: visible;
+    scrollbar-gutter: auto;
   }
 
   .sacred-modal-copy {

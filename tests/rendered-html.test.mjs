@@ -119,6 +119,8 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(css, /@media \(max-width:\s*560px\)/);
   assert.match(css, /\.hero\s*\{[\s\S]*?min-height:\s*clamp\(860px,\s*100vh,\s*960px\)/);
   assert.match(css, /\.hero\s*\{[\s\S]*?1742457547-11539/);
+  assert.match(css, /\.sacred-modal-visual\s*\{[\s\S]*?max-height:\s*94vh[\s\S]*?overflow-y:\s*auto/);
+  assert.match(css, /@media \(max-width:\s*820px\)[\s\S]*?\.sacred-modal-visual\s*\{[\s\S]*?max-height:\s*none[\s\S]*?overflow:\s*visible/);
   assert.match(layout, /summary_large_image/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
