@@ -43,6 +43,11 @@ test("server-renders the complete Noori experience", async () => {
   assert.match(html, /autoplay/i);
   assert.match(html, /Messages from the heart/);
   assert.match(html, /Small notes/);
+  assert.match(html, /Foundation · Service · Identity/);
+  assert.match(html, /Why Noori exists/);
+  assert.match(html, /Rooted in scholarship/);
+  assert.match(html, /Service with sincerity/);
+  assert.match(html, /Devoted, peaceful, clear/);
   assert.match(html, /Ala Hazrat kalam playlist/i);
   assert.match(html, /Track.*1.*of.*9/s);
   assert.match(html, /44.*Dutch publications/s);
@@ -93,7 +98,9 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /const taajushShariah: LineageFigure/);
   assert.match(page, /FJPzv4hijoo/);
   assert.match(page, /function TaajushCrownArtwork/);
-  assert.match(page, /\/taajush-crown\.png/);
+  assert.match(page, /\/noori-taajush-emblem\.png/);
+  assert.match(page, /\/noori-founded\.png/);
+  assert.match(page, /\/noori-minimum-resources\.png/);
   assert.match(page, /openTaajushStory/);
   assert.match(page, /nobleChain\.map[\s\S]*?<button[\s\S]*?aria-haspopup="dialog"/);
   assert.match(page, /doctrinal-player-mask/);
@@ -117,5 +124,7 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(booksData, /export const allNooriBooks/);
   assert.equal((booksData.match(/"id":/g) ?? []).length, 358);
   await access(new URL("../public/og.png", import.meta.url));
-  await access(new URL("../public/taajush-crown.png", import.meta.url));
+  await access(new URL("../public/noori-founded.png", import.meta.url));
+  await access(new URL("../public/noori-minimum-resources.png", import.meta.url));
+  await access(new URL("../public/noori-taajush-emblem.png", import.meta.url));
 });

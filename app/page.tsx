@@ -503,7 +503,7 @@ const taajushShariah: LineageFigure = {
 
 function TaajushCrownArtwork({ className }: { className: string }) {
   return (
-    <img className={className} src="/taajush-crown.png" alt="" aria-hidden="true" />
+    <img className={className} src="/noori-taajush-emblem.png" alt="" aria-hidden="true" />
   );
 }
 
@@ -1027,6 +1027,66 @@ export default function Home() {
           <div><span>02</span><strong>Love of Rasoolullah ﷺ</strong></div>
           <div><span>03</span><strong>Service to the Ummah</strong></div>
         </div>
+      </section>
+
+      <section className="foundation-section section-pad" id="foundation" aria-labelledby="foundation-title">
+        <header className="foundation-heading" data-reveal>
+          <div>
+            <p className="eyebrow gold">Foundation · Service · Identity</p>
+            <h2 id="foundation-title">Why Noori exists.</h2>
+          </div>
+          <p>
+            Three original emblems from the Centre’s history—given a place of honour as a record of its founding, its sincere service and its enduring Noori-Razvi identity.
+          </p>
+        </header>
+
+        <div className="foundation-grid" data-reveal>
+          <article className="foundation-card foundation-founded">
+            <figure className="foundation-emblem">
+              <span aria-hidden="true">01</span>
+              <img src="/noori-founded.png" alt="The original Noori spiritual heritage emblem" />
+            </figure>
+            <div className="foundation-card-copy">
+              <p>Founded</p>
+              <h3>Rooted in scholarship</h3>
+              <span>
+                The Centre was founded by Hazrat Allama Maulana Afthab Cassim al-Qaadiri Razvi Noori—an Islamic scholar, theologian, jurist, writer, orator and teacher.
+              </span>
+            </div>
+          </article>
+
+          <article className="foundation-card foundation-service">
+            <figure className="foundation-emblem">
+              <span aria-hidden="true">02</span>
+              <img src="/noori-minimum-resources.png" alt="The original Imam Mustafa Raza Research Centre seal" />
+            </figure>
+            <div className="foundation-card-copy">
+              <p>Minimum resources</p>
+              <h3>Service with sincerity</h3>
+              <span>
+                With limited resources, the organisation strives to serve Deen to the best of its ability—through the Grace of Almighty Allah and the blessings of our Beloved Prophet Muhammad Mustafa ﷺ.
+              </span>
+            </div>
+          </article>
+
+          <article className="foundation-card foundation-devotion">
+            <figure className="foundation-emblem">
+              <span aria-hidden="true">03</span>
+              <img src="/noori-taajush-emblem.png" alt="The original Noori crown and hearts emblem devoted to Huzoor Taajush Shariah" />
+            </figure>
+            <div className="foundation-card-copy">
+              <p>Non-political</p>
+              <h3>Devoted, peaceful, clear</h3>
+              <span>
+                A Sunni Sahih-ul-Aqida, non-political Islamic non-profit, serving the Deen and rejecting every act contrary to the commands of Allah Almighty and His Beloved Rasool ﷺ.
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <a className="foundation-source" href="https://noori.org/about-us" target="_blank" rel="noreferrer">
+          Read the Centre’s original account <span>↗</span>
+        </a>
       </section>
 
       <section className="messages-section section-pad" id="messages" data-reveal aria-labelledby="messages-title">
