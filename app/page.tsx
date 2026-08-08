@@ -360,7 +360,7 @@ const sacredExperiences = [
     notice: "The gallery is limited to architecture and the sacred interior; no portraits or photographs of people are included.",
     audioTitle: "Hamari Hai Dua, Shah-e-Ghaus-ul-Wara",
     audio: null,
-    videoEmbed: "https://www.youtube-nocookie.com/embed/li8ZPZZ86kA?autoplay=1&rel=0&playsinline=1",
+    videoEmbed: null,
     audioSource: "https://www.youtube.com/watch?v=li8ZPZZ86kA",
     tour: "https://www.360cities.net/en/image/7-125",
     tourLabel: "Open the 360° shrine tour",
@@ -518,7 +518,7 @@ const nobleChain: LineageFigure[] = [
     biographySource: "https://www.dawateislami.net/events/en/abdul-qadir-jilani",
     audioTitle: "Hamari Hai Dua, Shah-e-Ghaus-ul-Wara",
     audio: null,
-    videoEmbed: "https://www.youtube-nocookie.com/embed/li8ZPZZ86kA?autoplay=1&rel=0&playsinline=1",
+    videoEmbed: null,
     audioSource: "https://www.youtube.com/watch?v=li8ZPZZ86kA",
   },
   {
@@ -983,9 +983,6 @@ export default function Home() {
           </audio>
           <div className="audio-meta">
             <span>Track {activeTrack + 1} of {alaHazratPlaylist.length} · {selectedTrack.duration} · Tap play if your browser pauses audio</span>
-            <a href={selectedTrack.source} target="_blank" rel="noreferrer">
-              Recording source ↗
-            </a>
           </div>
           <ol className="naat-playlist" aria-label="Ala Hazrat kalam playlist">
             {alaHazratPlaylist.map((track, index) => (
@@ -1233,13 +1230,6 @@ export default function Home() {
                 />
                 <figcaption>
                   <span>{selectedExperience.gallery[activeGalleryImage].caption}</span>
-                  <a
-                    href={selectedExperience.gallery[activeGalleryImage].source}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Image source ↗
-                  </a>
                 </figcaption>
               </figure>
 
@@ -1269,16 +1259,7 @@ export default function Home() {
               <div className="sacred-recitation">
                 <span>Now playing</span>
                 <h3>{selectedExperience.audioTitle}</h3>
-                {selectedExperience.videoEmbed ? (
-                  <iframe
-                    className="sacred-video-player"
-                    src={selectedExperience.videoEmbed}
-                    title={`${selectedExperience.audioTitle} recitation`}
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                  />
-                ) : selectedExperience.audio ? (
+                {selectedExperience.audio ? (
                   /* Devotional recitation has no separate dialogue track. */
                   /* eslint-disable-next-line jsx-a11y/media-has-caption */
                   <audio controls autoPlay preload="metadata" src={selectedExperience.audio}>
@@ -1288,11 +1269,6 @@ export default function Home() {
                   <p className="audio-verification-note">
                     Playback is paused while a voice-only, instrument-free rendition is verified.
                   </p>
-                )}
-                {selectedExperience.audioSource && (
-                  <a href={selectedExperience.audioSource} target="_blank" rel="noreferrer">
-                    Recording source ↗
-                  </a>
                 )}
               </div>
 
@@ -1393,25 +1369,17 @@ export default function Home() {
               {selectedLineage.gallery && (
                 <div className="lineage-gallery" role="group" aria-label={`${selectedLineage.name} shrine interior gallery`}>
                   {selectedLineage.gallery.map((image) => (
-                    <a key={image.image} href={image.source} target="_blank" rel="noreferrer">
+                    <figure key={image.image}>
                       <img src={image.image} alt={image.alt} />
-                      <span>{image.caption}<b aria-hidden="true">↗</b></span>
-                    </a>
+                      <figcaption>{image.caption}</figcaption>
+                    </figure>
                   ))}
                 </div>
               )}
               <div className="lineage-listen">
                 <span>Selected devotional listening</span>
                 <h3>{selectedLineage.audioTitle}</h3>
-                {selectedLineage.videoEmbed ? (
-                  <iframe
-                    src={selectedLineage.videoEmbed}
-                    title={`${selectedLineage.audioTitle} recitation`}
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                  />
-                ) : selectedLineage.audio ? (
+                {selectedLineage.audio ? (
                   /* Devotional recitation has no separate dialogue track. */
                   /* eslint-disable-next-line jsx-a11y/media-has-caption */
                   <audio controls autoPlay preload="metadata" src={selectedLineage.audio}>
@@ -1425,9 +1393,6 @@ export default function Home() {
                 {selectedLineage.audioNote && <p className="lineage-audio-note">{selectedLineage.audioNote}</p>}
                 <div className="lineage-listen-links">
                   <a href={selectedLineage.biographySource} target="_blank" rel="noreferrer">Read the biographical source ↗</a>
-                  {selectedLineage.audioSource && (
-                    <a href={selectedLineage.audioSource} target="_blank" rel="noreferrer">Recording source ↗</a>
-                  )}
                 </div>
               </div>
             </div>
@@ -1512,20 +1477,9 @@ export default function Home() {
                 <span>Requested tazmeen excerpt</span>
                 <h3>Ye Najdi Munafiq Hai, Ganda Hai Wallah</h3>
                 <p>The requested line is an added tazmeen by Owais Raza Qadri, whose poetic name is Ubaid-e-Raza, upon Ala Hazrat’s “Chamak Tujhse Paate Hain Sab Paane Wale”.</p>
-                <div className="doctrinal-player">
-                  <iframe
-                    src="https://www.youtube-nocookie.com/embed/qQCeWBO2VW8?autoplay=1&rel=0&playsinline=1"
-                    title="Requested Ye Najdi Munafiq Hai tazmeen excerpt"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                  />
-                  <div className="doctrinal-player-mask" aria-hidden="true">
-                    <span lang="ur" dir="rtl">چمک تجھ سے پاتے ہیں سب پانے والے</span>
-                    <small>Audio-first presentation · portrait intentionally concealed</small>
-                  </div>
-                </div>
-                <a href="https://www.youtube.com/shorts/qQCeWBO2VW8" target="_blank" rel="noreferrer">Recording source ↗</a>
+                <p className="audio-verification-note">
+                  Video has been removed. An instrument-free, audio-only recording will be added once it is verified.
+                </p>
               </div>
             </div>
             <div className="doctrinal-resources">
