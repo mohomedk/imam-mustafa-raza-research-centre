@@ -501,18 +501,9 @@ const taajushShariah: LineageFigure = {
   ],
 };
 
-function CrownMotif({ className }: { className: string }) {
+function TaajushCrownArtwork({ className }: { className: string }) {
   return (
-    <svg className={className} viewBox="0 0 400 320" aria-hidden="true" focusable="false">
-      <path d="M46 224 27 78l91 83 79-126 84 126 92-83-21 146Z" />
-      <path d="M47 224h305l-20 62H67Z" />
-      <path d="M72 246h255" />
-      <circle cx="27" cy="75" r="12" />
-      <circle cx="197" cy="31" r="13" />
-      <circle cx="373" cy="75" r="12" />
-      <circle cx="118" cy="158" r="10" />
-      <circle cx="281" cy="158" r="10" />
-    </svg>
+    <img className={className} src="/taajush-crown.png" alt="" aria-hidden="true" />
   );
 }
 
@@ -1263,7 +1254,7 @@ export default function Home() {
         </div>
 
         <article className="taajush-feature" data-reveal>
-          <CrownMotif className="taajush-crown" />
+          <TaajushCrownArtwork className="taajush-crown" />
           <div className="taajush-monogram" aria-hidden="true">ت</div>
           <div className="taajush-copy">
             <p>Rahbar-e-Tariqat · Murshid-e-Kareem</p>
@@ -1325,8 +1316,8 @@ export default function Home() {
               <span aria-hidden="true">×</span>
             </button>
             <div className="lineage-story-mark" aria-hidden="true">
-              {activeLineage === "taajush" && <CrownMotif className="lineage-crown" />}
-              <span>{selectedLineage.monogram}</span>
+              {activeLineage === "taajush" && <TaajushCrownArtwork className="lineage-crown" />}
+              {activeLineage !== "taajush" && <span>{selectedLineage.monogram}</span>}
               <small>
                 {activeLineage === "taajush"
                   ? "Featured guide · The Crown of Sacred Law"

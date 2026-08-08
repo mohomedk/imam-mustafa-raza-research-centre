@@ -92,7 +92,8 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.doesNotMatch(page, /1742457547-11539/);
   assert.match(page, /const taajushShariah: LineageFigure/);
   assert.match(page, /FJPzv4hijoo/);
-  assert.match(page, /function CrownMotif/);
+  assert.match(page, /function TaajushCrownArtwork/);
+  assert.match(page, /\/taajush-crown\.png/);
   assert.match(page, /openTaajushStory/);
   assert.match(page, /nobleChain\.map[\s\S]*?<button[\s\S]*?aria-haspopup="dialog"/);
   assert.match(page, /doctrinal-player-mask/);
@@ -116,4 +117,5 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(booksData, /export const allNooriBooks/);
   assert.equal((booksData.match(/"id":/g) ?? []).length, 358);
   await access(new URL("../public/og.png", import.meta.url));
+  await access(new URL("../public/taajush-crown.png", import.meta.url));
 });
