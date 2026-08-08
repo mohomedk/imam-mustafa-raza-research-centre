@@ -117,6 +117,7 @@ test("ships responsive, accessible product code without starter artifacts", asyn
   assert.match(page, /event\.key === "Escape"/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /@media \(max-width:\s*560px\)/);
+  assert.match(css, /\.hero\s*\{[\s\S]*?min-height:\s*clamp\(860px,\s*100vh,\s*960px\)/);
   assert.match(css, /\.hero\s*\{[\s\S]*?1742457547-11539/);
   assert.match(layout, /summary_large_image/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);

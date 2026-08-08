@@ -163,7 +163,7 @@ img {
 
 .hero {
   position: relative;
-  min-height: min(960px, 100vh);
+  min-height: clamp(860px, 100vh, 960px);
   color: white;
   display: flex;
   align-items: center;
