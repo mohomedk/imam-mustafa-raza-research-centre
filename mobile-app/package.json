@@ -1,0 +1,28 @@
+{
+  "name": "noori-android-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:web": "node scripts/build-catalog.mjs",
+    "test": "npm run prepare:web && node --test tests/app.test.mjs",
+    "android:sync": "npm run prepare:web && cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/browser": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/file-transfer": "^2.0.4",
+    "@capacitor/filesystem": "latest",
+    "@capacitor/preferences": "latest",
+    "@fontsource-variable/cormorant-garamond": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "mammoth": "^1.12.0",
+    "pdfjs-dist": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest",
+    "@capacitor/cli": "latest"
+  }
+}

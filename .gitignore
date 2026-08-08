@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+**/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -38,3 +39,10 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+
+# Android application build output and local installer
+/mobile-app/android/.gradle/
+/mobile-app/android/build/
+/mobile-app/android/app/build/
+/mobile-app/mobile-app/
+/dist-apk/

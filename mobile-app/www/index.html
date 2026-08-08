@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071c16" />
+    <meta name="color-scheme" content="dark" />
+    <title>Noori</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="catalog.js"></script>
+    <script src="vendor/mammoth/mammoth.browser.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="app-header">
+      <button class="brand" type="button" data-tab="home" aria-label="Noori home">
+        <img src="assets/noori-seal.png" alt="" />
+        <span><strong>Noori</strong><small>Imam Mustafa Raza Research Centre</small></span>
+      </button>
+      <span class="network-pill" id="network-pill">Checking connection</span>
+    </header>
+
+    <main id="main">
+      <section class="screen active" id="screen-home" data-screen="home">
+        <div class="hero">
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <p class="eyebrow">Sacred knowledge · A living tradition</p>
+            <h1>A path of love,<br />carried with adab.</h1>
+            <p>Authentic Sunni scholarship, free publications and devotional kalaam—beautifully gathered in one place.</p>
+            <div class="hero-actions">
+              <button class="primary" type="button" data-tab="library">Open the library</button>
+              <button class="secondary" type="button" data-tab="listen">Listen to kalaam</button>
+            </div>
+          </div>
+          <div class="hero-places">Madinah al-Munawwarah <i></i> Bareilly Sharif <i></i> Baghdad Sharif</div>
+        </div>
+
+        <section class="download-banner" aria-labelledby="offline-heading">
+          <div>
+            <p class="eyebrow">Your library, wherever you are</p>
+            <h2 id="offline-heading">Take Noori offline</h2>
+            <p>Save all 353 documents currently supplied by Noori and 9 approved kalaam recordings to this device. Downloads resume safely if interrupted.</p>
+          </div>
+          <div class="download-actions">
+            <button class="gold" id="download-all" type="button">Download complete library</button>
+            <button class="text-button hidden" id="pause-download" type="button">Pause</button>
+          </div>
+          <div class="sync-progress hidden" id="sync-progress" aria-live="polite">
+            <div><span id="sync-label">Preparing offline library…</span><strong id="sync-count">0 / 362</strong></div>
+            <progress id="sync-bar" max="362" value="0"></progress>
+          </div>
+        </section>
+
+        <section class="heritage-section">
+          <div class="section-heading">
+            <p class="eyebrow">Aqeedah · scholarship · service</p>
+            <h2>Rooted in the Noori inheritance</h2>
+          </div>
+          <div class="heritage-cards">
+            <article class="heritage-card">
+              <img src="assets/heritage-wheel.png" alt="Noori heritage emblem" />
+              <h3>Founded in service</h3>
+              <p>Preserving the inheritance of Ghaus-e-Azam, Khwaja Gharib Nawaz, Ala Hazrat, Huzoor Hamid Raza and Mufti-e-Azam Hind.</p>
+            </article>
+            <article class="heritage-card">
+              <img src="assets/noori-seal.png" alt="Imam Mustafa Raza Research Centre seal" />
+              <h3>Knowledge without a price</h3>
+              <p>The complete Noori catalogue remains free to read and download, including Dutch publications and newsletters.</p>
+            </article>
+            <article class="heritage-card">
+              <img src="assets/taajush-emblem.png" alt="Taajush Shariah crown emblem" />
+              <h3>Taajush Shariah forever</h3>
+              <p>Honouring Huzoor Taajush Shariah and the enduring scholarly chain of Maslak-e-Ala Hazrat.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="live-site-card">
+          <div>
+            <p class="eyebrow">When connected</p>
+            <h2>Explore the full visual centre</h2>
+            <p>Visit shrine galleries, stories, messages, services and the complete online experience.</p>
+          </div>
+          <button class="secondary" id="open-site" type="button">Open Noori online <span>↗</span></button>
+        </section>
+      </section>
+
+      <section class="screen" id="screen-library" data-screen="library">
+        <div class="screen-intro">
+          <p class="eyebrow">The complete digital archive</p>
+          <h1>358 books.<br />Free for everyone.</h1>
+          <p>Search the entire Noori catalogue. A saved book opens without internet.</p>
+        </div>
+        <div class="library-tools">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="book-search" type="search" placeholder="Search titles and subjects" autocomplete="off" />
+          </label>
+          <select id="category-filter" aria-label="Filter books by category">
+            <option value="all">All subjects</option>
+          </select>
+        </div>
+        <div class="library-status"><span id="book-result-count">358 publications</span><span id="book-offline-count">0 saved offline</span></div>
+        <div class="book-grid" id="book-grid"></div>
+        <button class="load-more" id="load-more" type="button">Show more books</button>
+      </section>
+
+      <section class="screen" id="screen-listen" data-screen="listen">
+        <div class="screen-intro listen-intro">
+          <p class="eyebrow">Kalam-e-Ala Hazrat</p>
+          <h1>Words of love.<br />Kept close.</h1>
+          <p>Nine selected voice-led recordings. Save any track—or the complete collection—for offline listening.</p>
+        </div>
+        <div class="audio-now" id="audio-now">
+          <div class="audio-ornament"><img src="assets/noori-seal.png" alt="" /></div>
+          <div class="audio-details">
+            <p>Now playing</p>
+            <h2 id="now-title">Choose a kalaam below</h2>
+            <span id="now-subtitle">Noori devotional collection</span>
+          </div>
+          <audio id="audio-player" controls preload="none"></audio>
+          <button class="gold compact" id="download-all-naats" type="button">Save all 9 for offline listening</button>
+        </div>
+        <div class="track-list" id="track-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="active" type="button" data-tab="home"><span aria-hidden="true">⌂</span>Home</button>
+      <button type="button" data-tab="library"><span aria-hidden="true">▤</span>Library</button>
+      <button type="button" data-tab="listen"><span aria-hidden="true">♫</span>Kalaam</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="confirm-dialog" id="offline-dialog" aria-labelledby="offline-dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <img src="assets/noori-seal.png" alt="" />
+      <p class="eyebrow">One-time download</p>
+      <h2 id="offline-dialog-title">Save the complete Noori library?</h2>
+      <p>This downloads the 352 PDFs and one DOCX currently supplied by Noori, plus 9 audio recordings. Five catalogue records have no source file attached. Use Wi-Fi and keep the app open; you can pause and continue later.</p>
+      <button class="gold" id="confirm-download-all" type="button">Begin offline download</button>
+      <button class="text-button" type="button" data-close-dialog>Not now</button>
+    </dialog>
+
+    <div class="pdf-viewer hidden" id="pdf-viewer" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
+      <header>
+        <button id="close-pdf" type="button" aria-label="Close book">×</button>
+        <div><strong id="pdf-title">Book</strong><small id="pdf-page-status">Preparing pages…</small></div>
+        <button id="pdf-download" type="button">Save</button>
+      </header>
+      <div class="pdf-stage" id="pdf-stage"><canvas id="pdf-canvas"></canvas><article class="docx-content hidden" id="docx-content"></article><div class="pdf-message" id="pdf-message">Opening book…</div></div>
+      <footer>
+        <button id="pdf-prev" type="button">← Previous</button>
+        <button id="pdf-next" type="button">Next →</button>
+      </footer>
+    </div>
+  </body>
+</html>
